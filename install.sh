@@ -4,7 +4,7 @@ set -e
 # TidesDB Kafka Streams Plugin Installer
 # This script installs TidesDB native library and Kafka Streams plugin
 
-VERSION="0.5.0"
+VERSION="0.6.0"
 
 # Source shared utilities
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,9 +15,9 @@ echo
 
 # The binding version is the one this plugin's pom compiles against, not the latest release:
 # a newer binding may not be API-compatible. The core library is the latest release, which
-# must be 10.2.0 or newer for tidesdb-java 1.1.x.
+# must be 10.3.0 or newer for tidesdb-java 1.2.x.
 TIDESDB_JAVA_VERSION=$(sed -n 's:.*<tidesdb.version>\(.*\)</tidesdb.version>.*:\1:p' "${SCRIPT_DIR}/pom.xml")
-TIDESDB_CORE_FALLBACK="10.2.1"
+TIDESDB_CORE_FALLBACK="10.3.0"
 
 echo "Fetching latest TidesDB core version..."
 if command -v curl &> /dev/null; then
