@@ -4,7 +4,7 @@ set -e
 # TidesDB Kafka Streams Plugin Installer
 # This script installs TidesDB native library and Kafka Streams plugin
 
-VERSION="0.5.0"
+VERSION="0.6.0"
 
 # Source shared utilities
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
