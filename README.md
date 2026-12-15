@@ -50,7 +50,7 @@ KTable<String, Long> counts = input
     .count(Materialized.as(new TidesDBStoreSupplier("my-counts", config)));
 ```
 
-Requires TidesDB 10.2.0+ and tidesdb-java 1.1.x, and must not run as root. See [doc/kafka.md](doc/kafka.md) for the full reference documentation, including migrating from 0.4.x.
+Requires TidesDB 10.3.0+ and tidesdb-java 1.2.x, and must not run as root. See [doc/kafka.md](doc/kafka.md) for the full reference documentation, including migrating from 0.4.x.
 
 ## Running Tests and Benchmarks
 

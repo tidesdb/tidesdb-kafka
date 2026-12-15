@@ -16,16 +16,15 @@ caching and metrics, as it does RocksDB's.
 |---|---|
 | Java | 11 or higher |
 | Kafka Streams | 3.7.x |
-| tidesdb-java | 1.1.x (the version in `pom.xml`) |
-| TidesDB native library | 10.2.0 or newer |
+| tidesdb-java | 1.2.x (the version in `pom.xml`) |
+| TidesDB native library | 10.3.0 or newer |
 
 Run the application as a **non-root user**. TidesDB refuses to open a database
 from a process whose effective uid is 0, because the files it creates would be
 owned by root. Container images run as root by default, so add a `USER` to the
 image or start it with `--user`. If a state directory is already owned by root,
 `chown -R` it to that user first. The store reports this case with a
-`ProcessorStateException` that says what to do. The refusal ships in the TidesDB
-release after 10.2.1.
+`ProcessorStateException` that says what to do.
 
 ### Installing
 
@@ -120,8 +119,10 @@ Keys are ordered unsigned byte-wise, the order Kafka Streams expects of a
 The engine can report transient contention (`ERR_LOCKED`) on any read, iterator
 step or commit, for example while a compaction moves files or a backup admits
 writers. The store retries those calls with a short backoff for about a second,
-then gives up. Other errors are thrown as `ProcessorStateException`, and calls on
-a closed store throw `InvalidStateStoreException`, as with Kafka's own stores.
+then gives up. A commit that reports it has ended its transaction, so the store
+retries the whole transaction rather than the commit alone. Other errors are
+thrown as `ProcessorStateException`, and calls on a closed store throw
+`InvalidStateStoreException`, as with Kafka's own stores.
 
 `flush()` does not flush the memtable to an SSTable. TidesDB 10 has one memtable
 for the whole database, and flushing it every commit interval would fill level 1
